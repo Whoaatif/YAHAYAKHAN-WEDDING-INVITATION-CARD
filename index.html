@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding of YahayaKhan & Marukh</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--bg:#000;--bg2:#0a0a0a;--gold:#e8c776;--ink:#f5e6c0;--card:rgba(0,0,0,.65);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--bg2:#0a0a0a}}
+*{box-sizing:border-box}
+#bgc{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:#000}
+body{margin:0;background:#000;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;text-align:center;line-height:1.5}
+section{max-width:640px;margin:auto;padding:56px 22px}
+.sm{font-family:'Cinzel',serif;letter-spacing:.25em;font-size:12px;color:var(--gold);text-transform:uppercase}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold);margin:.2em 0}
+h1{font-size:clamp(46px,13vw,76px);line-height:1.1}
+h2{font-size:42px}
+h3{font-family:'Cinzel',serif;font-weight:600;color:var(--gold);margin:.3em 0;font-size:22px}
+.orn{color:var(--gold);letter-spacing:.6em;margin:14px 0}
+.moon{width:70px;height:70px;margin:0 auto}
+.card{background:var(--card);border:1px solid rgba(232,199,118,.5);border-radius:18px;padding:24px 18px;margin:18px 0}
+#scratch{position:relative;width:min(320px,86vw);height:200px;margin:20px auto;border-radius:16px;overflow:hidden;border:2px solid var(--gold)}
+#reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111;color:#e8c776;padding:8px}
+#reveal b{font-family:'Cinzel',serif;font-size:22px}
+#reveal span{font-size:17px}
+canvas{position:absolute;inset:0;touch-action:none;cursor:grab}
+.cd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cd div{min-width:68px;padding:12px 6px;border:1px solid var(--gold);border-radius:12px;background:var(--card)}
+.cd b{display:block;font-family:'Cinzel',serif;font-size:28px;color:var(--gold)}
+.cd small{font-size:11px;letter-spacing:.15em}
+a.btn{display:inline-block;margin-top:12px;padding:12px 26px;border-radius:30px;background:var(--gold);color:#000;text-decoration:none;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.12em}
+.fade{opacity:0;transform:translateY(24px);transition:.9s}.fade.in{opacity:1;transform:none}
+footer{padding:30px;font-size:15px;opacity:.8}
+body.lock{overflow:hidden}
+h1,h2{padding:.25em .35em;line-height:1.4;overflow:visible}
+#welcome{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,#2a1d05,#000 75%);opacity:0;pointer-events:none;transition:opacity .7s}
+#welcome.show{opacity:1;pointer-events:auto;transition-delay:.5s}
+#welcome.end{opacity:0;pointer-events:none;transition-delay:0s;transition-duration:.9s}
+#welcome .mn{font-size:64px;color:var(--gold);text-shadow:0 0 25px #e8c776;animation:glow 3s ease-in-out infinite}
+#wt{font:600 clamp(26px,8vw,54px) 'Cinzel',serif;color:var(--gold);padding:10px 20px;line-height:1.35;text-shadow:0 0 18px rgba(232,199,118,.6)}
+.wd{display:inline-block;white-space:nowrap}.ch{display:inline-block;opacity:0}
+.show .ch{animation:wl .7s forwards}
+@keyframes wl{from{opacity:0;transform:translateY(30px) scale(.4);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+#welcome .ln{height:2px;width:0;background:var(--gold);margin-top:14px;transition:width 2s 1.4s}
+#welcome.show .ln{width:min(260px,60vw)}
+h1,h2{background:linear-gradient(100deg,#b8902f 20%,#fff6cf 45%,#e8c776 55%,#b8902f 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 4s linear infinite}
+@keyframes shim{to{background-position:-250% 0}}
+.moon{filter:drop-shadow(0 0 6px #e8c776);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 20px #f5d98a);transform:scale(1.1) rotate(-4deg)}}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.card{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),#5a4310,#fff2c2,#5a4310,#e8c776,#5a4310) border-box;animation:spin 6s linear infinite;box-shadow:0 0 30px rgba(232,199,118,.12)}
+.fade{transform:translateY(46px) scale(.96);filter:blur(6px);transition:.9s cubic-bezier(.2,.7,.2,1)}.fade.in{filter:none}
+.cd div{animation:pulse 2s ease-in-out infinite}.cd div:nth-child(2){animation-delay:.25s}.cd div:nth-child(3){animation-delay:.5s}.cd div:nth-child(4){animation-delay:.75s}
+@keyframes pulse{50%{box-shadow:0 0 18px rgba(232,199,118,.5);transform:translateY(-3px)}}
+#intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center}
+#intro.open{pointer-events:none}
+.dr{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(circle at 50% 50%,rgba(232,199,118,.16),transparent 65%),repeating-linear-gradient(45deg,rgba(232,199,118,.07) 0 2px,transparent 2px 22px),#050402;transition:transform 1.5s cubic-bezier(.7,0,.2,1) .15s}
+.dl{left:0;border-right:2px solid var(--gold)}.drr{right:0;border-left:2px solid var(--gold)}
+#intro.open .dl{transform:translateX(-101%)}#intro.open .drr{transform:translateX(101%)}
+#intro .ct{position:relative;z-index:2;padding:20px;transition:.6s}
+#intro.open .ct{opacity:0;transform:scale(1.15)}
+#openBtn{margin-top:20px;padding:14px 34px;border-radius:40px;border:0;background:var(--gold);color:#000;font:600 14px 'Cinzel',serif;letter-spacing:.15em;cursor:pointer;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(232,199,118,.6)}100%{box-shadow:0 0 0 24px rgba(232,199,118,0)}}
+#pet{position:fixed;inset:0;width:100%;height:100%;z-index:150;pointer-events:none}
+</style>
+</head>
+<body class="lock">
+<canvas id="bgc"></canvas>
+<div id="intro"><div class="dr dl"></div><div class="dr drr"></div><div class="ct"><svg class="moon" viewBox="0 0 100 100"><path d="M62 12a38 38 0 1 0 0 76a30 30 0 1 1 0-76z" fill="#e8c776"/><path d="M78 30l3 8 8 1-6 6 2 9-7-5-7 5 2-9-6-6 8-1z" fill="#e8c776"/></svg><p class="sm" style="margin-top:14px">Wedding Invitation</p><h2 style="font-size:50px">YahayaKhan &amp; Marukh</h2><p class="sm">3 &amp; 5 January 2027</p><button id="openBtn">Open Invitation</button></div></div>
+<div id="welcome"><div class="mn">☪</div><p class="sm">Assalamu Alaikum</p><div id="wt"></div><div class="ln"></div></div>
+<canvas id="pet"></canvas>
+<section>
+  <svg class="moon" viewBox="0 0 100 100"><path d="M62 12a38 38 0 1 0 0 76a30 30 0 1 1 0-76z" fill="#e8c776"/><path d="M78 30l3 8 8 1-6 6 2 9-7-5-7 5 2-9-6-6 8-1z" fill="#e8c776"/></svg>
+  <p class="sm" style="margin-top:14px">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <p class="sm">A Blessed Beginning</p>
+  <p>With the blessings of Allah and the love of our families, we request the honour of your presence at the Nikah &amp; Dawat-e-Walima of</p>
+  <h1>YahayaKhan<br><small style="font-size:.5em">&amp;</small><br>Marukh</h1>
+  <p><i>Grandson of Marhum Sher Mohammed Khan</i></p>
+  <div class="orn">✦ ✦ ✦</div>
+</section>
+
+<section class="fade">
+  <p class="sm">A Date To Hold Close</p>
+  <h2>Scratch to Reveal</h2>
+  <div id="scratch">
+    <div id="reveal"><span class="sm">You're Invited</span><b>3rd January 2027</b><span>Nikah • After Zohar</span><span>☪ Sunday</span></div>
+    <canvas id="cv"></canvas>
+  </div>
+  <a class="btn" id="cal" href="#">Add to Calendar</a>
+</section>
+
+<section class="fade">
+  <p class="sm">Upcoming Celebrations</p>
+  <h2>Event Schedule</h2>
+  <div class="card">
+    <p class="sm">☪ 3 January 2027</p>
+    <h3>Nikah Ceremony</h3>
+    <p>Sunday, 3rd January 2027<br><b>After Zohar</b></p>
+    <p><i>The sacred Islamic marriage contract of YahayaKhan &amp; Marukh, surrounded by prayers and blessings.</i></p>
+  </div>
+  <div class="card">
+    <p class="sm">✦ 5 January 2027</p>
+    <h3>Dawat-e-Walima</h3>
+    <p>Tuesday, 5th January 2027<br><b>After Maghrib</b></p>
+    <p><i>Join us for dinner as we celebrate the union with family and friends.</i></p>
+  </div>
+</section>
+
+<section class="fade">
+  <p class="sm">Until We Say Qubool Hai</p>
+  <h2>Counting every heartbeat</h2>
+  <div class="cd">
+    <div><b id="d">00</b><small>DAYS</small></div><div><b id="h">00</b><small>HOURS</small></div>
+    <div><b id="m">00</b><small>MINUTES</small></div><div><b id="s">00</b><small>SECONDS</small></div>
+  </div>
+</section>
+
+<section class="fade">
+  <p class="sm">The Venues</p>
+  <h2>Where Love Meets</h2>
+  <div class="card">
+    <p class="sm">Nikah • 3 January 2027</p><h3>Masjid E Sakina</h3>
+    <p>Pethapur, Gandhinagar<br>Gujarat</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Masjid+E+Sakina+Pethapur+Gandhinagar">Get Driving Directions</a>
+  </div>
+  <div class="card">
+    <p class="sm">Dawat-e-Walima • 5 January 2027</p>
+    <h3>Varakhwala Hall</h3>
+    <p>Vishala Circle, Juhapura<br>Ahmedabad, Gujarat<br><b>After Maghrib</b></p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Varakhwala+Hall+Vishala+Circle+Juhapura+Ahmedabad">Get Driving Directions</a>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="orn">✦</div>
+  <h2>YahayaKhan &amp; Marukh</h2>
+  <p><i>Your presence, blessings and prayers mean the world to us.</i></p>
+  <p class="sm">3 &amp; 5 January 2027 </p>
+</section>
+<footer>With Love &amp; Gratitude</footer>
+
+<script>
+// Scratch card
+const cv=document.getElementById('cv'),box=document.getElementById('scratch'),ctx=cv.getContext('2d');
+function paint(){cv.width=box.clientWidth;cv.height=box.clientHeight;
+  const g=ctx.createLinearGradient(0,0,cv.width,cv.height);g.addColorStop(0,'#c99a3b');g.addColorStop(.5,'#f2d98c');g.addColorStop(1,'#b5842a');
+  ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='#000';ctx.font='600 18px Cinzel, serif';ctx.textAlign='center';
+  ctx.fillText('SCRATCH HERE',cv.width/2,cv.height/2-4);ctx.font='28px serif';ctx.fillText('☪ ♥',cv.width/2,cv.height/2+32);}
+paint();
+let down=false,done=false,rev=false;
+function scratch(e){if(!down||done)return;const r=cv.getBoundingClientRect();
+  ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,22,0,7);ctx.fill();
+  if(!rev){rev=true;setTimeout(()=>{done=true;window.burst&&window.burst();cv.style.transition='opacity .7s';cv.style.opacity=0;setTimeout(()=>cv.remove(),800);},250);}}
+function check(){const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0;
+  for(let i=3;i<d.length;i+=40)if(d[i]===0)c++;
+  if(c/(d.length/40)>.5){done=true;window.burst&&window.burst();cv.style.transition='opacity .6s';cv.style.opacity=0;setTimeout(()=>cv.remove(),700);}}
+cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);scratch(e)});
+cv.addEventListener('pointermove',scratch);
+cv.addEventListener('pointerup',()=>{down=false;check()});
+
+// Countdown to 3 Jan 2027, ~1:30 PM IST (after Zohar)
+const target=new Date('2027-01-03T13:30:00+05:30').getTime();
+function tick(){let t=Math.max(0,target-Date.now());
+  const v={d:Math.floor(t/864e5),h:Math.floor(t%864e5/36e5),m:Math.floor(t%36e5/6e4),s:Math.floor(t%6e4/1e3)};
+  for(const k in v)document.getElementById(k).textContent=String(v[k]).padStart(2,'0');}
+tick();setInterval(tick,1000);
+
+// Add to calendar
+document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Nikah of YahayaKhan & Marukh')+'&dates=20270103T080000Z/20270103T110000Z&location='+encodeURIComponent('Masjid E Sakina Pethapur, Gandhinagar')+'&details='+encodeURIComponent('Nikah after Zohar. Dawat-e-Walima on 5 Jan 2027 after Maghrib.');
+document.getElementById('cal').target='_blank';
+
+// Simple golden glow background
+(function(){const c=document.getElementById('bgc'),x=c.getContext('2d');let W,H,orbs=[],sp=[],t=0;const R=(a,b)=>a+Math.random()*(b-a);
+ function init(){W=c.width=innerWidth;H=c.height=innerHeight;
+  orbs=Array.from({length:14},()=>({x:R(0,W),y:R(0,H),r:R(30,110),vx:R(-.2,.2),vy:R(-.35,-.08),a:R(.05,.16),p:R(0,6.3)}));
+  sp=Array.from({length:55},()=>({x:R(0,W),y:R(0,H),r:R(.6,1.8),p:R(0,6.3),s:R(.015,.04)}));}
+ init();addEventListener('resize',init);
+ function frame(){t++;x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';
+  orbs.forEach(o=>{o.x+=o.vx;o.y+=o.vy;if(o.y<-o.r){o.y=H+o.r;o.x=R(0,W);}if(o.x<-o.r)o.x=W+o.r;if(o.x>W+o.r)o.x=-o.r;
+   const al=o.a*(.7+.3*Math.sin(t*.01+o.p)),g=x.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+   g.addColorStop(0,'rgba(232,199,118,'+al+')');g.addColorStop(1,'rgba(232,199,118,0)');x.fillStyle=g;x.beginPath();x.arc(o.x,o.y,o.r,0,6.3);x.fill();});
+  sp.forEach(s=>{x.globalAlpha=.2+.8*Math.abs(Math.sin(s.p+t*s.s));x.fillStyle='#fff2c2';x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill();});
+  requestAnimationFrame(frame);}
+ frame();})();
+
+// Intro doors + golden petals
+(function(){const it=document.getElementById('intro'),pc=document.getElementById('pet'),px=pc.getContext('2d');let ps=[],run=false;
+ function rs(){pc.width=innerWidth;pc.height=innerHeight}rs();addEventListener('resize',rs);
+ window.burst=function(){const cl=['#e8c776','#fff2c2','#d4254f','#f5b0c0','#b8902f'];
+  for(let i=0;i<140;i++)ps.push({x:Math.random()*pc.width,y:-20-Math.random()*pc.height*.6,w:6+Math.random()*8,h:4+Math.random()*6,vy:1.5+Math.random()*2.5,vx:Math.random()*2-1,r:Math.random()*6,vr:Math.random()*.2-.1,c:cl[i%5],ph:Math.random()*6});
+  if(!run){run=true;loop();}};
+ function loop(){px.clearRect(0,0,pc.width,pc.height);
+  ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(p.y*.02+p.ph);p.r+=p.vr;px.save();px.translate(p.x,p.y);px.rotate(p.r);px.fillStyle=p.c;px.beginPath();px.ellipse(0,0,p.w/2,p.h/2,0,0,6.3);px.fill();px.restore();});
+  ps=ps.filter(p=>p.y<pc.height+20);if(ps.length)requestAnimationFrame(loop);else{run=false;px.clearRect(0,0,pc.width,pc.height);}}
+ const wl=document.getElementById('welcome'),wt=document.getElementById('wt');
+ wt.innerHTML='WELCOME TO PATHAN FAMILY'.split(' ').map(w=>'<span class="wd">'+[...w].map(c=>'<span class="ch">'+c+'</span>').join('')+'</span>').join(' ');
+ wt.querySelectorAll('.ch').forEach((s,i)=>s.style.animationDelay=(0.9+i*.07)+'s');
+ document.getElementById('openBtn').onclick=function(){it.classList.add('open');wl.classList.add('show');burst();window.scrollTo(0,0);
+  setTimeout(()=>it.remove(),2800);
+  setTimeout(()=>{wl.classList.add('end');document.body.classList.remove('lock');burst();setTimeout(()=>wl.remove(),1000);},4400);};})();
+
+// Scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
